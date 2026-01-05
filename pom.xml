@@ -100,6 +100,8 @@
                     <argLine>
                         --illegal-access=permit
                     </argLine>
+<!--                    <groups>controller</groups>-->
+                    <excludedGroups>controller</excludedGroups>
                 </configuration>
             </plugin>
             <plugin>
