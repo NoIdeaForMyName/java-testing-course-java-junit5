@@ -2,6 +2,8 @@ package guru.springframework.sfgpetclinic.model;
 
 import org.junit.jupiter.api.Test;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.core.Is.is;
 import static org.junit.jupiter.api.Assertions.*;
 
 class OwnerTest {
@@ -23,6 +25,8 @@ class OwnerTest {
                 () -> assertEquals("123123123", owner.getTelephone(), "Telephone did not match")
             )
         );
+
+        assertThat(owner.getCity(), is("Key West"));
     }
 
 }
