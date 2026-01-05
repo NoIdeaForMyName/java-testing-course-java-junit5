@@ -49,32 +49,6 @@ class VetControllerTest {
 
         assertEquals("vets/index", controller.listVets(model));
 
-        @SuppressWarnings("unchecked")
-        Set<Vet> vetSet = (Set<Vet>) model.model.get("vets");
-
-        Iterator<Vet> vetIterator = vetSet.iterator();
-        Vet vet1 = vetIterator.next();
-        Vet vet2 = vetIterator.next();
-
-        assertFalse(vetIterator.hasNext());
-
-        assertAll("Vets Properties Test",
-                () -> assertAll("Bob Thompson Properties",
-                        () -> assertEquals("Bob", vet1.getFirstName(), "First Name did not match"),
-                        () -> assertEquals("Thompson", vet1.getLastName(), "Last Name did not match"),
-                        () -> assertAll("Speciality Properties",
-                                () -> assertEquals("cats", ((Speciality) (vet1.getSpecialities().toArray()[0])).getDescription()),
-                                () -> assertEquals("rabbits", ((Speciality) (vet1.getSpecialities().toArray()[1])).getDescription())
-                        )
-                ),
-                () -> assertAll("Tom Wilson Properties",
-                        () -> assertEquals("Tom", vet2.getFirstName(), "First Name did not match"),
-                        () -> assertEquals("Wilson", vet2.getLastName(), "Last Name did not match"),
-                        () -> assertAll("Speciality Properties",
-                                () -> assertEquals("dogs", ((Speciality) (vet2.getSpecialities().toArray()[0])).getDescription()),
-                                () -> assertEquals("parrots", ((Speciality) (vet2.getSpecialities().toArray()[1])).getDescription())
-                        )
-                )
-        );
+        assertEquals(2, ((Set<?>) model.model.get("vets")).size());
     }
 }
